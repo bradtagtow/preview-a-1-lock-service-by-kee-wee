@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A-1 Lock Service by Kee Wee | St. Paul Locksmith</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --brass: #c89b3c;
+  --brass-dark: #a07b22;
+  --charcoal: #1f1d1a;
+  --cream: #f5f1e8;
+  --slate: #3a3733;
+  --rust: #b34526;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  line-height: 1.6;
+  padding-bottom: 70px;
+}
+
+h1, h2, h3 { font-family: 'Oswald', sans-serif; letter-spacing: 0.5px; }
+
+/* Nav */
+nav {
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.logo {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--brass);
+  text-transform: uppercase;
+}
+.logo span { color: var(--cream); }
+.nav-phone {
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 600;
+  background: var(--brass);
+  color: var(--charcoal);
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+.nav-phone:hover { background: var(--cream); }
+
+/* Hero */
+.hero {
+  background:
+    linear-gradient(135deg, rgba(31,29,26,0.92) 0%, rgba(58,55,51,0.88) 100%),
+    repeating-linear-gradient(45deg, #2a2723 0 2px, #1f1d1a 2px 20px);
+  color: var(--cream);
+  padding: 80px 20px 90px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "🔑";
+  position: absolute;
+  font-size: 18rem;
+  opacity: 0.05;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-20deg);
+}
+.hero-content { max-width: 800px; margin: 0 auto; position: relative; }
+.hero .eyebrow {
+  color: var(--brass);
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.hero h1 .accent { color: var(--brass); }
+.hero p {
+  font-size: 1.15rem;
+  margin-bottom: 35px;
+  opacity: 0.92;
+}
+.cta-row {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-block;
+  padding: 16px 32px;
+  background: var(--brass);
+  color: var(--charcoal);
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 1rem;
+  transition: transform 0.15s, background 0.2s;
+  border: 2px solid var(--brass);
+}
+.btn:hover { background: var(--cream); transform: translateY(-2px); }
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid var(--cream);
+}
+.btn-outline:hover { background: var(--cream); color: var(--charcoal); }
+
+/* Sections */
+section { padding: 70px 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-head { text-align: center; margin-bottom: 50px; }
+.section-head h2 {
+  font-size: 2.4rem;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.section-head .bar {
+  width: 60px;
+  height: 4px;
+  background: var(--brass);
+  margin: 0 auto 18px;
+}
+.section-head p { color: var(--slate); max-width: 600px; margin: 0 auto; }
+
+/* Services */
+.services { background: var(--cream); }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+.service-card {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 6px;
+  border-left: 5px solid var(--brass);
+  box-shadow: 0 4px 20px rgba(31,29,26,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(31,29,26,0.15);
+}
+.service-card .icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+.service-card h3 {
+  font-size: 1.3rem;
+  color: var(--charcoal);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.service-card p { color: var(--slate); font-size: 0.95rem; }
+
+/* About strip */
+.about {
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: 70px 20px;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+@media (min-width: 800px) {
+  .about-grid { grid-template-columns: 1fr 1fr; }
+}
+.about h2 {
+  font-size: 2.3rem;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.about h2 .accent { color: var(--brass); }
+.about p { margin-bottom: 15px; opacity: 0.9; }
+.feature-list { list-style: none; margin-top: 20px; }
+.feature-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(245,241,232,0.15);
+  font-weight: 500;
+}
+.feature-list li::before { content: "🔓 "; margin-right: 8px; }
+
+/* Contact */
+.contact { background: var(--cream); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+@media (min-width: 700px) {
+  .contact-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.contact-card {
+  background: #fff;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 6px;
+  border-top: 4px solid var(--brass);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+.contact-card .icon { font-size: 2rem; margin-bottom: 12px; }
+.contact-card h3 {
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: var(--charcoal);
+}
+.contact-card a, .contact-card p {
+  color: var(--slate);
+  text-decoration: none;
+  font-weight: 500;
+}
+.contact-card a:hover { color: var(--rust); }
+
+/* Footer */
+footer {
+  background: #14130f;
+  color: var(--cream);
+  padding: 35px 20px;
+  text-align: center;
+}
+footer .logo { margin-bottom: 10px; display: inline-block; }
+footer p { opacity: 0.7; font-size: 0.9rem; margin-top: 8px; }
+footer a { color: var(--brass); text-decoration: none; font-weight: 600; }
+
+/* Sticky bottom bar */
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--brass);
+  color: var(--charcoal);
+  text-align: center;
+  padding: 14px;
+  font-weight: 700;
+  z-index: 200;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.25);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.sticky-bar a {
+  color: var(--charcoal);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+.sticky-bar a::before { content: "📞 "; }
+
+@media (min-width: 768px) {
+  .sticky-bar { display: none; }
+  body { padding-bottom: 0; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">A-1 Lock <span>by Kee Wee</span></div>
+    <a href="tel:+16516452244" class="nav-phone">📞 (651) 645-2244</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">St. Paul's Trusted Locksmith</div>
+    <h1>Locked Out? <span class="accent">We've Got the Key.</span></h1>
+    <p>Fast, dependable locksmith service in the Twin Cities. From rekeys and lockouts to commercial security — A-1 Lock Service by Kee Wee has St. Paul covered.</p>
+    <div class="cta-row">
+      <a href="tel:+16516452244" class="btn">Call Now</a>
+      <a href="#services" class="btn btn-outline">Our Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>Locksmith Services</h2>
+      <div class="bar"></div>
+      <p>Residential, commercial, and automotive locksmith solutions handled by experienced professionals.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="icon">🏠</div>
+        <h3>Residential</h3>
+        <p>Home lockouts, rekeying, deadbolt installation, and new lock setups to keep your family secure.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🏢</div>
+        <h3>Commercial</h3>
+        <p>Master key systems, high-security locks, and access solutions tailored for businesses and offices.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🚗</div>
+        <h3>Automotive</h3>
+        <p>Car lockouts, key duplication, and ignition services to get you back on the road quickly.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🔑</div>
+        <h3>Key Cutting & Duplication</h3>
+        <p>Precision key cutting for homes, businesses, padlocks, and specialty locks — done while you wait.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🔐</div>
+        <h3>Rekeying</h3>
+        <p>New home or office? Rekey your existing locks for instant peace of mind without replacing hardware.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🛠️</div>
+        <h3>Lock Repair & Installation</h3>
+        <p>Repair worn or damaged locks, or upgrade to modern, more secure hardware for any door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about-grid">
+    <div>
+      <h2>Local. Skilled. <span class="accent">Reliable.</span></h2>
+      <p>A-1 Lock Service by Kee Wee has been helping St. Paul residents and businesses with their security needs for years. Located right on Snelling Avenue, we know the neighborhood — and our customers know they can count on us.</p>
+      <p>When you call, you talk to a real locksmith, not a call center. We show up on time, do the job right, and treat your property with care.</p>
+    </div>
+    <div>
+      <ul class="feature-list">
+        <li>Experienced Local Locksmith</li>
+        <li>Residential, Commercial & Auto</li>
+        <li>Honest, Upfront Pricing</li>
+        <li>Walk-In Shop on Snelling Ave</li>
+        <li>Quality Hardware & Workmanship</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2>Visit or Call</h2>
+      <div class="bar"></div>
+      <p>Stop by our St. Paul shop or give us a ring — we're ready to help.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon">📍</div>
+        <h3>Location</h3>
+        <p>191 Snelling Ave N<br>St. Paul, MN 55104</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <h3>Phone</h3>
+        <a href="tel:+16516452244">(651) 645-2244</a>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🔑</div>
+        <h3>Service Area</h3>
+        <p>St. Paul & the Twin Cities Metro</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">A-1 Lock <span>by Kee Wee</span></div>
+  <p><a href="tel:+16516452244">(651) 645-2244</a> &nbsp;|&nbsp; 191 Snelling Ave N, St. Paul, MN 55104</p>
+  <p>&copy; <span id="yr"></span> A-1 Lock Service by Kee Wee. All rights reserved.</p>
+</footer>
+
+<div class="sticky-bar">
+  <a href="tel:+16516452244">Call (651) 645-2244</a>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
